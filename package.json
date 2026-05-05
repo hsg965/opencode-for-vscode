@@ -1,0 +1,188 @@
+{
+  "name": "opencode",
+  "displayName": "OpenCode",
+  "description": "OpenCode AI coding agent for VS Code",
+  "version": "1.0.0",
+  "publisher": "anomaly",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/anomalyco/opencode"
+  },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.94.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:opencode.chatView"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "opencode",
+          "title": "OpenCode",
+          "icon": "images/button-dark.svg"
+        }
+      ]
+    },
+    "views": {
+      "opencode": [
+        {
+          "id": "opencode.chatView",
+          "name": "Chat",
+          "type": "webview"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "opencode.openSidebar",
+        "title": "Open OpenCode",
+        "icon": {
+          "light": "images/button-dark.svg",
+          "dark": "images/button-light.svg"
+        }
+      },
+      {
+        "command": "opencode.openTerminal",
+        "title": "Open opencode (Terminal)",
+        "icon": {
+          "light": "images/button-dark.svg",
+          "dark": "images/button-light.svg"
+        }
+      },
+      {
+        "command": "opencode.openNewTerminal",
+        "title": "Open opencode in new tab",
+        "icon": {
+          "light": "images/button-dark.svg",
+          "dark": "images/button-light.svg"
+        }
+      },
+      {
+        "command": "opencode.addFilepathToTerminal",
+        "title": "Add Filepath to Terminal"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "opencode.openSidebar",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "opencode.openSidebar",
+        "title": "Open OpenCode Sidebar",
+        "key": "cmd+escape",
+        "mac": "cmd+escape",
+        "win": "ctrl+escape",
+        "linux": "ctrl+escape"
+      },
+      {
+        "command": "opencode.openTerminal",
+        "title": "Run opencode (Terminal)",
+        "key": "cmd+shift+escape",
+        "mac": "cmd+shift+escape",
+        "win": "ctrl+shift+escape",
+        "linux": "ctrl+shift+escape"
+      },
+      {
+        "command": "opencode.addFilepathToTerminal",
+        "title": "opencode: Insert At-Mentioned",
+        "key": "cmd+alt+k",
+        "mac": "cmd+alt+k",
+        "win": "ctrl+alt+K",
+        "linux": "ctrl+alt+K"
+      }
+    ],
+    "configuration": {
+      "title": "OpenCode",
+      "properties": {
+        "opencode.provider": {
+          "type": "string",
+          "default": "",
+          "description": "Default AI provider ID (e.g., anthropic, openai)"
+        },
+        "opencode.model": {
+          "type": "string",
+          "default": "",
+          "description": "Default model in format providerID/modelID"
+        },
+        "opencode.apiKeys": {
+          "type": "object",
+          "default": {},
+          "description": "API keys for providers. Format: { \"providerID\": \"key\" }"
+        },
+        "opencode.theme": {
+          "type": "string",
+          "default": "opencode",
+          "description": "Theme for the OpenCode TUI"
+        },
+        "opencode.autostart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start OpenCode server when VS Code opens"
+        },
+        "opencode.smallModel": {
+          "type": "string",
+          "default": "",
+          "description": "Small model for lightweight tasks (e.g., title generation)"
+        },
+        "opencode.agentOrder": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["build", "plan"],
+          "description": "Order of agents to cycle through"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "watch": "npm-run-all --parallel watch:ext dev:webview",
+    "watch:ext": "node esbuild.js --watch",
+    "dev:webview": "vite --config src/webview/vite.config.ts --port 5173",
+    "compile": "npm-run-all compile:ext build:webview",
+    "compile:ext": "node esbuild.js --production",
+    "build:webview": "vite build --config src/webview/vite.config.ts",
+    "package": "npm-run-all compile:ext build:webview",
+    "check-types": "tsc --noEmit",
+    "lint": "echo 'Lint not configured yet'"
+  },
+  "dependencies": {
+    "@opencode-ai/sdk": "latest",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "lucide-react": "^0.468.0",
+    "@radix-ui/react-scroll-area": "^1.2.2",
+    "@radix-ui/react-slot": "^1.1.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.94.0",
+    "@types/node": "20.x",
+    "@types/react": "^18.3.14",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "esbuild": "^0.25.3",
+    "npm-run-all": "^4.1.5",
+    "postcss": "^8.5.1",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
